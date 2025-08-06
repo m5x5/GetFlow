@@ -17,12 +17,12 @@
 
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools"
         android:id="@+id/some_constraint_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
@@ -144,7 +144,7 @@
                 tools:text="4" />
         </LinearLayout>
 
-        <com.google.android.material.switchmaterial.SwitchMaterial
+        <com.google.android.material.materialswitch.MaterialSwitch
             android:id="@+id/enable_long_breaks_switch"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -194,10 +194,11 @@
                 android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
+                android:text="@string/about_activity_name"
                 app:useMaterialThemeColors="false" />
         </RelativeLayout>
 
-        <com.google.android.material.switchmaterial.SwitchMaterial
+        <com.google.android.material.materialswitch.MaterialSwitch
             android:id="@+id/enable_do_not_disturb_on_breaks_switch"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -218,6 +219,7 @@
             android:orientation="vertical"
             android:padding="16dp"
             app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="1.0"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/enable_do_not_disturb_on_breaks_switch">
 

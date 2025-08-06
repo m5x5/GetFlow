@@ -23,14 +23,16 @@
         app:iconSpaceReserved="false"
         app:key="keep_screen_on"
         app:singleLineTitle="false"
-        app:title="@string/keep_screen_on" />
+        app:title="@string/keep_screen_on"
+        app:widgetLayout="@layout/preference_widget_switch_material" />
 
     <SwitchPreferenceCompat
         app:defaultValue="false"
         app:iconSpaceReserved="false"
         app:key="full_screen_mode"
         app:singleLineTitle="false"
-        app:title="@string/full_screen_mode_title" />
+        app:title="@string/full_screen_mode_title"
+        app:widgetLayout="@layout/preference_widget_switch_material" />
 
     <SwitchPreferenceCompat
         app:defaultValue="false"
@@ -38,7 +40,8 @@
         app:key="automatically_start_activities"
         app:singleLineTitle="false"
         app:summary="@string/automatically_start_activities_summary"
-        app:title="@string/automatically_start_new_activities" />
+        app:title="@string/automatically_start_new_activities"
+        app:widgetLayout="@layout/preference_widget_switch_material" />
 
     <SwitchPreferenceCompat
         app:defaultValue="true"

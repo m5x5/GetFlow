@@ -15,25 +15,22 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-buildscript {
-    
+pluginManagement {
     repositories {
+        gradlePluginPortal()
         google()
-        jcenter()
+        mavenCentral()
     }
-    dependencies {
-        classpath 'com.android.tools.build:gradle:4.0.1'
+    plugins {
+        // Declare the one true AGP version here:
+        id("com.android.application") version "8.12.0"
+        id("com.android.library")     version "8.12.0"
     }
+}
+plugins {
+    id("org.gradle.toolchains.foojay-resolver-convention") version "0.8.0"
 }
 
-allprojects {
-    repositories {
-        maven { url 'https://jitpack.io' }
-        google()
-        jcenter()
-    }
-}
-
-task clean(type: Delete) {
-    delete rootProject.buildDir
-}
+// Name your project, include your modules:
+rootProject.name = "GetFlow"
+include(":app")

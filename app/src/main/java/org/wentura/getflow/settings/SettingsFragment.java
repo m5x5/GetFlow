@@ -20,10 +20,12 @@ package org.wentura.getflow.settings;
 import android.content.Intent;
 import android.os.Bundle;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 
 import org.wentura.getflow.Constants;
+import org.wentura.getflow.MainActivity;
 import org.wentura.getflow.R;
 import org.wentura.getflow.applicationlock.ApplicationLockActivity;
 
@@ -32,6 +34,15 @@ public class SettingsFragment extends PreferenceFragmentCompat {
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         setPreferencesFromResource(R.xml.preferences, rootKey);
+        requireActivity().getOnBackPressedDispatcher()
+                .addCallback(this, new OnBackPressedCallback(true)
+                {
+                    @Override
+                    public void handleOnBackPressed()
+                    {
+                        requireActivity().navigateUpTo(new Intent(getContext(), MainActivity.class));
+                    }
+                });
     }
 
     @Override

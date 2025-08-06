@@ -15,4 +15,20 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-include ':app'
+// root build.gradle.kts
+
+// No buildscript { } block here — AGP is managed in settings.gradle.kts!
+
+// Apply common repositories to all modules:
+subprojects {
+    repositories {
+        google()
+        mavenCentral()
+        maven { url = uri("https://jitpack.io") }
+    }
+}
+
+// Register your clean task
+tasks.register<Delete>("clean") {
+    delete(rootProject.buildDir)
+}

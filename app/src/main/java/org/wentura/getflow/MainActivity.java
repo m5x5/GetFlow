@@ -75,8 +75,8 @@ public class MainActivity extends AppCompatActivity {
     private Database database;
     private boolean isScaleAnimationDone = false;
     private boolean isTimerTextViewActionUpCalled = false;
-    private Handler fullScreenHandler = new Handler();
-    private Runnable enterFullScreen = () -> Utility.hideSystemUI(getWindow());
+    private final Handler fullScreenHandler = new Handler();
+    private final Runnable enterFullScreen = () -> Utility.hideSystemUI(getWindow());
     private ImageButton menuButton;
 
     private final BroadcastReceiver statusReceiver = new BroadcastReceiver() {
@@ -338,16 +338,17 @@ public class MainActivity extends AppCompatActivity {
             popup.setOnMenuItemClickListener(item -> {
                 getWindow().clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
 
-                switch (item.getItemId()) {
-                    case R.id.settings:
-                        startSettingsActivity();
-                        return true;
-                    case R.id.statistics:
-                        startStatisticsActivity();
-                        return true;
-                    case R.id.about:
-                        startAboutActivity();
-                        return true;
+                int itemId = item.getItemId();
+
+                if (itemId == R.id.settings) {
+                    startSettingsActivity();
+                    return true;
+                } else if (itemId == R.id.statistics) {
+                    startStatisticsActivity();
+                    return true;
+                } else if (itemId == R.id.about) {
+                    startAboutActivity();
+                    return true;
                 }
                 return false;
             });
