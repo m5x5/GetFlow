@@ -188,7 +188,7 @@
                 android:layout_toStartOf="@+id/do_not_disturb_switch"
                 android:text="@string/do_not_disturb_summary" />
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/do_not_disturb_switch"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -243,7 +243,7 @@
                 android:layout_toStartOf="@+id/wifi_switch"
                 android:text="@string/disable_wifi_summary" />
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/wifi_switch"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

@@ -67,6 +67,7 @@ import org.wentura.getflow.statistics.historychart.WeekData;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -150,12 +151,12 @@ public class StatisticsActivity extends AppCompatActivity {
             Future<List<LabelElement>> labelElementsFuture =
                     Database.databaseExecutor.submit(() -> database.activityDao().getAllActivityNames());
 
-            Future<boolean[]> checkedItemsFuture =
+            Future<List<Boolean>> checkedItemsFuture =
                     Database.databaseExecutor.submit(() -> database.activityDao().showInStatisticsAll());
 
             try {
                 List<LabelElement> labelElements = labelElementsFuture.get();
-                boolean[] checkedItems = checkedItemsFuture.get();
+                List<Boolean> checkedItems = checkedItemsFuture.get();
 
                 String[] activities = new String[labelElements.size()];
 
@@ -167,13 +168,17 @@ public class StatisticsActivity extends AppCompatActivity {
 
                 Set<Integer> values = new HashSet<>();
 
+                boolean[] arr = new boolean[checkedItems.size()];
+                for (int i = 0; i < checkedItems.size(); i++) {
+                    arr[i] = checkedItems.get(i);  // Boolean → boolean via auto-unboxing
+                }
                 builder.setTitle(R.string.select_activities_dialog_title)
-                        .setMultiChoiceItems(activities, checkedItems,
-                                (dialog, which, isChecked) -> checkedItems[which] = isChecked)
+                        .setMultiChoiceItems(activities, arr,
+                                (dialog, which, isChecked) -> checkedItems.set(which, isChecked))
 
                         .setPositiveButton(R.string.select_activities_positive_button, (dialog, id) -> {
-                            for (int i = 0; i < checkedItems.length; i++) {
-                                if (checkedItems[i]) {
+                            for (int i = 0; i < checkedItems.size(); i++) {
+                                if (checkedItems.get(i)) {
                                     values.add(labelElements.get(i).getID());
                                 }
                             }

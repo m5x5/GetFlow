@@ -48,7 +48,7 @@ import androidx.transition.Transition;
 import androidx.transition.TransitionManager;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.google.android.material.switchmaterial.SwitchMaterial;
+import com.google.android.material.materialswitch.MaterialSwitch;
 
 import org.wentura.getflow.Constants;
 import org.wentura.getflow.R;
@@ -63,10 +63,10 @@ public class ActivitySettings extends AppCompatActivity {
     private TextView breakDurationSummary;
     private TextView longBreakDurationSummary;
     private TextView sessionsBeforeLongBreakSummary;
-    private SwitchMaterial wifiSwitch;
-    private SwitchMaterial dndSwitch;
-    private SwitchMaterial enableLongBreaksSwitch;
-    //    private SwitchMaterial enableDNDOnBreaksSwitch;
+    private MaterialSwitch wifiSwitch;
+    private MaterialSwitch dndSwitch;
+    private MaterialSwitch enableLongBreaksSwitch;
+    //    private MaterialSwitch enableDNDOnBreaksSwitch;
     private LinearLayout longBreakDurationGroup;
     private LinearLayout sessionsBeforeLongBreakGroup;
 
@@ -345,6 +345,7 @@ public class ActivitySettings extends AppCompatActivity {
 
     @Override
     public void onBackPressed() {
+        super.onBackPressed();
         Intent intent = new Intent(this, Activities.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         startActivity(intent);

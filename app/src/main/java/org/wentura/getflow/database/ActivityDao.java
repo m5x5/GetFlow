@@ -39,7 +39,7 @@ public interface ActivityDao {
     void updateShowInStatistics(Set<Integer> activityIds);
 
     @Query("SELECT showInStatistics FROM Activity")
-    boolean[] showInStatisticsAll();
+    List<Boolean> showInStatisticsAll();
 
     @Query("SELECT ID, Name FROM Activity")
     List<LabelElement> getAllActivityNames();
